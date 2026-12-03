@@ -68,11 +68,11 @@ These questions require you to inspect your own waveform.
 Write your best-supported assembly interpretation. Include the destination register and the source register or immediate for each instruction.
 
 ```assembly
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
+// 1. LDR X9, #7
+// 2. LDR X10, #12
+// 3. ADD X11, X9, X10
+// 4. SUB X12, X11, #4
+// 5. ORR X12, X9
 ```
 
 ## Evidence and confidence
