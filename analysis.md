@@ -1,6 +1,6 @@
 # Lab 03: The Pipeline Detective
 
-**Student name:** YOUR NAME HERE
+**Student name:** Aiden Ashby
 
 ## Instructions
 
@@ -55,28 +55,28 @@ These questions require you to inspect your own waveform.
 
 **1. What cycle does Instruction 1 reach Writeback? What cycle does Instruction 2 reach Writeback?**
 
-> Instruction 1:
+> Instruction 1: Cycle 5
 >
-> Instruction 2:
+> Instruction 2: Cycle 9
 
 **2. How many cycles apart are consecutive Writeback events? What in the program accounts for that spacing?**
 
-> Answer:
+> Answer: The five Writeback events occur at cycles 5, 9, 13, 17, and 21, so consecutive events are 4 cycles apart. The mystery program places three `NOP`s between each meaningful instruction, so a new instruction advances to Writeback once the pipeline completes the intervening instructions.
 
 ## Reconstructed instruction sequence
 
 Write your best-supported assembly interpretation. Include the destination register and the source register or immediate for each instruction.
 
 ```assembly
-// 1. LDR X9, #7
-// 2. LDR X10, #12
+// 1. MOVZ X9, #7
+// 2. MOVZ X10, #12
 // 3. ADD X11, X9, X10
 // 4. SUB X12, X11, #4
-// 5. ORR X12, X9
+// 5. MOV X13, X12
 ```
 
 ## Evidence and confidence
 
 Which signals gave you the strongest evidence? Where are you least certain, and what additional signal or observation would help you decide?
 
-> Answer:
+> Answer: `WB_write_en`, `WB_rd_addr`, and `WB_ex_out` give the strongest evidence for the destination registers and results. `EX_exec_n`, `EX_exec_m`, `alu_out`, and earlier Writeback values connect the Execute and Writeback stages. The lowest confidence is Instruction 5, because a copy can be encoded in more than one equivalent register-operation form. The decoded instruction word or the processor's decoded control signals (`alu_cmd` and the register operands) would distinguish the exact encoding and confirm that it is a MOV/ORR alias.
